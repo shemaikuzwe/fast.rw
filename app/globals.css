@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
+/* Follows the user's OS/browser theme: white in light mode, black in dark mode. */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --foreground: #0a0a0a;
+  --panel: #f5f5f4;
+  --line: #e5e5e5;
+  --dim: #737373;
+  --accent: #15803d;
+  --hill-1: #dcf2e3;
+  --hill-2: #bfe6cc;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #000000;
+    --foreground: #f5f5f5;
+    --panel: #0f0f0f;
+    --line: #262626;
+    --dim: #8a8a8a;
+    --accent: #22c55e;
+    --hill-1: #0c2416;
+    --hill-2: #133a24;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --font-sans: var(--font-bricolage);
+  --font-mono: var(--font-dm-mono);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-hill-1: var(--hill-1);
+  --color-hill-2: var(--hill-2);
+}
+
+/* Small uppercase caption used across the page */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+/* Imigongo-inspired zigzag divider */
+@utility band {
+  height: 12px;
+  background:
+    linear-gradient(135deg, var(--color-accent) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(225deg, var(--color-accent) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(315deg, var(--color-foreground) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(45deg, var(--color-foreground) 25%, transparent 25%) 0 0 / 12px 12px,
+    var(--color-background);
 }
