@@ -14,7 +14,7 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "fast.rw — Internet speed test",
+  title: "fast.rw Internet speed test",
   description: "Check your download, upload and latency in seconds.",
 };
 
